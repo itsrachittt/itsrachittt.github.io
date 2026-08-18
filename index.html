@@ -16,203 +16,159 @@
     --bg:#ffffff;
   }
   *{margin:0;padding:0;box-sizing:border-box}
-  html{scroll-behavior:smooth}
   body{
     background:var(--bg);
     color:var(--ink);
-    font:17px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    font:16.5px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
     -webkit-font-smoothing:antialiased;
   }
   .wrap{
-    max-width:1160px;
+    max-width:620px;
     margin:0 auto;
-    padding:72px 32px 48px;
-    display:grid;
-    grid-template-columns:1.1fr 1fr;
-    gap:0 96px;
+    min-height:100svh;
+    max-height:100svh;
+    overflow:hidden;
+    padding:0 28px;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
   }
-  .col-right{border-left:1px dashed var(--rule);padding-left:64px}
 
   /* photo strip */
-  .photos{display:flex;align-items:flex-end;margin-bottom:44px;height:150px}
+  .photos{display:flex;align-items:flex-end;margin-bottom:30px;height:128px}
   .photos img{
-    width:118px;height:140px;object-fit:cover;object-position:top;
-    border-radius:10px;background:#f4f2f8;
-    box-shadow:0 1px 4px rgba(0,0,0,.14);
+    width:104px;height:122px;object-fit:cover;object-position:center 20%;
+    border-radius:10px;background:#f2f2f2;
+    box-shadow:0 1px 4px rgba(0,0,0,.16);
+    filter:grayscale(1);
+    transition:filter .25s;
   }
+  .photos img:hover{filter:grayscale(0)}
   .photos img:nth-child(1){transform:rotate(-4deg)}
-  .photos img:nth-child(2){transform:rotate(3deg) translateY(-6px);margin-left:-14px}
+  .photos img:nth-child(2){transform:rotate(2.5deg) translateY(-7px);margin-left:-12px}
+  .photos img:nth-child(3){transform:rotate(-1.5deg) translateY(-2px);margin-left:-12px}
 
-  h1{font-size:30px;font-weight:700;letter-spacing:-.02em;margin-bottom:22px}
-  .intro{max-width:56ch}
-  .intro p{margin-bottom:18px}
-  .intro .aside{color:var(--muted)}
+  h1{font-size:27px;font-weight:700;letter-spacing:-.02em;margin-bottom:16px}
+
+  .intro p{margin-bottom:13px}
 
   a{color:inherit;text-decoration:none;border-bottom:1px solid var(--faint);padding-bottom:1px;transition:border-color .15s,color .15s}
   a:hover{color:var(--accent);border-color:var(--accent)}
 
-  .links{margin-top:6px;margin-bottom:8px;color:var(--muted)}
+  .links{margin-top:2px;color:var(--muted)}
   .links a{color:var(--ink)}
   .links span{color:var(--faint);margin:0 6px}
 
   .label{
     font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
-    font-size:12px;letter-spacing:.22em;color:var(--muted);
-    margin:56px 0 26px;
+    font-size:11.5px;letter-spacing:.22em;color:var(--muted);
+    margin:34px 0 16px;
   }
-  .col-right .label:first-child{margin-top:0}
 
   ul.list{list-style:none}
   ul.list li{
     display:flex;justify-content:space-between;align-items:baseline;
-    gap:24px;margin-bottom:20px;
+    gap:24px;margin-bottom:11px;
   }
-  ul.list .what{min-width:0}
-  ul.list .what .t{font-weight:600}
-  ul.list .what .d{color:var(--muted);font-size:15.5px;margin-top:2px}
-  ul.list .when{color:var(--muted);font-size:15px;white-space:nowrap;font-variant-numeric:tabular-nums}
+  ul.list .what{font-weight:500}
+  ul.list .what .co{color:var(--muted);font-weight:400}
+  ul.list .when{color:var(--muted);font-size:14.5px;white-space:nowrap;font-variant-numeric:tabular-nums}
 
-  .built li{display:block;margin-bottom:22px}
-  .built .t{font-weight:600}
-  .built .d{color:var(--muted);font-size:15.5px;margin-top:2px}
-  .built .tag{
-    font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
-    font-size:11px;color:var(--accent);
-    border:1px solid var(--accent);border-radius:99px;
-    padding:1px 8px;margin-left:8px;vertical-align:2px;
+  /* cal card */
+  .cal{
+    margin-top:34px;
+    display:inline-flex;align-items:center;gap:12px;
+    border:1px solid var(--rule);border-radius:14px;
+    padding:13px 18px;
+    align-self:flex-start;
+    border-bottom:1px solid var(--rule);
+    transition:border-color .15s,box-shadow .15s;
   }
-
-  .talks-empty{color:var(--muted)}
-
-  .cta{
-    margin-top:48px;padding:20px 22px;border:1px solid var(--rule);border-radius:12px;
-  }
-  .cta .t{font-weight:600;margin-bottom:4px}
-  .cta .d{color:var(--muted);font-size:15.5px}
+  a.cal:hover{border-color:var(--accent);color:var(--ink);box-shadow:0 2px 10px rgba(75,46,131,.10)}
+  .cal svg{width:21px;height:21px;stroke:var(--accent);flex-shrink:0}
+  .cal .t{font-weight:600;line-height:1.25}
+  .cal .d{color:var(--muted);font-size:13.5px;line-height:1.25;margin-top:2px}
+  .cal .arrow{color:var(--faint);margin-left:6px;transition:transform .15s,color .15s}
+  a.cal:hover .arrow{transform:translateX(3px);color:var(--accent)}
 
   footer{
-    max-width:1160px;margin:0 auto;padding:8px 32px 64px;
-    color:var(--muted);font-size:14px;
+    margin-top:38px;
+    color:var(--muted);font-size:12.5px;
     font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
   }
 
-  @media(max-width:900px){
-    .wrap{grid-template-columns:1fr;gap:0;padding-top:52px}
-    .col-right{border-left:none;padding-left:0}
-    .label{margin-top:44px}
+  @media(max-height:640px),(max-width:480px){
+    .wrap{max-height:none;overflow:visible;padding:40px 24px}
   }
 </style>
 </head>
 <body>
 
 <main class="wrap">
-  <section class="col-left">
-    <div class="photos">
-      <img src="img/rachit-1.png" alt="Rachit Kumar">
-      <img src="img/rachit-2.png" alt="Rachit Kumar, again">
-    </div>
+  <div class="photos">
+    <img src="img/p1.jpg" alt="Rachit Kumar">
+    <img src="img/p2.jpg" alt="Rachit Kumar">
+    <img src="img/p3.jpg" alt="Rachit Kumar">
+  </div>
 
-    <h1>Rachit Kumar</h1>
+  <h1>Rachit Kumar</h1>
 
-    <div class="intro">
-      <p>
-        Co-founder at <a href="https://veyu.ai" target="_blank" rel="noopener">Veyu</a>.
-        We go inside businesses, find the real problem, and build the system that solves it.
-        Before that, a year at <a href="https://www.sarvam.ai" target="_blank" rel="noopener">Sarvam AI</a>
-        shipping across 6 products built for a billion Indians.
-      </p>
-      <p>
-        I design straight in code, ship with my own jarvis, and measure what happens after.
-        Give me a problem, not a ticket.
-      </p>
-      <p class="aside">20 years old. Still in college, technically.</p>
-    </div>
-
-    <p class="links">
-      <a href="https://github.com/rachit-k12" target="_blank" rel="noopener">GitHub</a><span>·</span>
-      <a href="https://x.com/itsrachittt" target="_blank" rel="noopener">X</a><span>·</span>
-      <a href="https://www.linkedin.com/in/itsrachitt" target="_blank" rel="noopener">LinkedIn</a><span>·</span>
-      <a href="mailto:rachit@veyu.ai">Email</a>
+  <div class="intro">
+    <p>
+      Product engineer, 20. Co-founder at <a href="https://veyu.ai" target="_blank" rel="noopener">Veyu</a>.
+      Before that, a year at <a href="https://www.sarvam.ai" target="_blank" rel="noopener">Sarvam AI</a>
+      shipping across 6 products built for a billion Indians.
     </p>
+    <p>
+      I find the real problem, design straight in code, ship with my own jarvis, and measure what happens after.
+      Give me a problem, not a ticket.
+    </p>
+  </div>
 
-    <div class="label">EXPERIENCE</div>
-    <ul class="list">
-      <li>
-        <div class="what">
-          <div class="t">Co-Founder, <a href="https://veyu.ai" target="_blank" rel="noopener">Veyu AI</a></div>
-          <div class="d">Product and engineering. The full loop: discovery, specs, design, build, ship, measure.</div>
-        </div>
-        <div class="when">Jan 2026 · now</div>
-      </li>
-      <li>
-        <div class="what">
-          <div class="t">Software Engineer, Sarvam AI</div>
-          <div class="d">Called back after my internship ended for their biggest launch: 14 products in 14 days.</div>
-        </div>
-        <div class="when">Dec 2025 · Feb 2026</div>
-      </li>
-      <li>
-        <div class="what">
-          <div class="t">Engineering Intern, Sarvam AI</div>
-          <div class="d">Built the public API platform frontend from scratch. Users grew 5K to 100K+.</div>
-        </div>
-        <div class="when">Jan · Oct 2025</div>
-      </li>
-      <li>
-        <div class="what">
-          <div class="t">Research Intern, Phyllo</div>
-          <div class="d">AI agents for finding social profiles, back when agents were still a weird idea.</div>
-        </div>
-        <div class="when">Jun · Aug 2024</div>
-      </li>
-      <li>
-        <div class="what">
-          <div class="t">B.Tech CS &amp; AI, Newton School of Technology</div>
-          <div class="d">Rishihood University, Delhi NCR.</div>
-        </div>
-        <div class="when">2023 · 2027, allegedly</div>
-      </li>
-    </ul>
-  </section>
+  <p class="links">
+    <a href="https://github.com/rachit-k12" target="_blank" rel="noopener">GitHub</a><span>·</span>
+    <a href="https://x.com/itsrachittt" target="_blank" rel="noopener">X</a><span>·</span>
+    <a href="https://www.linkedin.com/in/itsrachitt" target="_blank" rel="noopener">LinkedIn</a><span>·</span>
+    <a href="mailto:rachit@veyu.ai">Email</a>
+  </p>
 
-  <section class="col-right">
-    <div class="label">THINGS I'VE SHIPPED</div>
-    <ul class="list built">
-      <li>
-        <div class="t"><a href="https://veyu.ai" target="_blank" rel="noopener">Veyu</a></div>
-        <div class="d">AI systems built from inside the business, not outside it.</div>
-      </li>
-      <li>
-        <div class="t"><a href="https://veyu.ai/case-studies/carboncraft" target="_blank" rel="noopener">Conversation Intelligence</a></div>
-        <div class="d">A brand was drowning in 20&ndash;30K Instagram DMs with buyers buried inside. Built the pipeline that finds them. 4x conversion, same 3-person team.</div>
-      </li>
-      <li>
-        <div class="t"><a href="https://genie.veyu.ai" target="_blank" rel="noopener">Genie</a><span class="tag">cooking</span></div>
-        <div class="d">Managed AI agents that work while you sleep.</div>
-      </li>
-      <li>
-        <div class="t">An ed-tech platform</div>
-        <div class="d">LMS, payments, auth, content engine. 3 months, for an ex-Google founder. 500+ active students, 99.5% uptime.</div>
-      </li>
-      <li>
-        <div class="t">Broski, my jarvis</div>
-        <div class="d">A personal AI carrying my entire context. It researches, writes and executes on my behalf, even while I sleep. It also built and deployed this page.</div>
-      </li>
-    </ul>
+  <div class="label">EXPERIENCE</div>
+  <ul class="list">
+    <li>
+      <div class="what">Co-Founder <span class="co">· Veyu AI</span></div>
+      <div class="when">Jan 2026 · now</div>
+    </li>
+    <li>
+      <div class="what">Software Engineer <span class="co">· Sarvam AI</span></div>
+      <div class="when">Dec 2025 · Feb 2026</div>
+    </li>
+    <li>
+      <div class="what">Engineering Intern <span class="co">· Sarvam AI</span></div>
+      <div class="when">Jan · Oct 2025</div>
+    </li>
+    <li>
+      <div class="what">Research Intern <span class="co">· Phyllo</span></div>
+      <div class="when">Jun · Aug 2024</div>
+    </li>
+  </ul>
 
-    <div class="label">TALKS</div>
-    <p class="talks-empty">None yet. Organizers, the email works.</p>
+  <a class="cal" href="https://cal.com/itsrachit/connect" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="3" y="5" width="18" height="16" rx="3.5"/>
+      <path d="M8 3v4M16 3v4M3 10h18"/>
+      <path d="M9 15.5l2 2 4-4"/>
+    </svg>
+    <span>
+      <span class="t">Book 15 minutes</span>
+      <span class="d" style="display:block">the fastest way to reach me</span>
+    </span>
+    <span class="arrow">&rarr;</span>
+  </a>
 
-    <div class="cta">
-      <div class="t"><a href="https://cal.com/itsrachit/connect" target="_blank" rel="noopener">Book 15 minutes</a></div>
-      <div class="d">Building something, hiring, or just curious about the jarvis. All valid reasons.</div>
-    </div>
-  </section>
+  <footer>
+    built and deployed by my jarvis. i just said "make it clean."
+  </footer>
 </main>
-
-<footer>
-  built and deployed by my jarvis. i just said "make it clean."
-</footer>
 
 </body>
 </html>
