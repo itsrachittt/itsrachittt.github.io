@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rachit Kumar</title>
+<meta name="description" content="Product engineer, 20. Co-founder at Veyu, ex Sarvam AI. I find the real problem, spec it, ship it, and measure what it did.">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<style>
+  :root{
+    --ink:#1a1a1a;
+    --muted:#8a8a8a;
+    --faint:#c9c9c9;
+    --accent:#4b2e83;
+    --rule:#e6e6e6;
+    --bg:#ffffff;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font:17px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{
+    max-width:1160px;
+    margin:0 auto;
+    padding:72px 32px 48px;
+    display:grid;
+    grid-template-columns:1.1fr 1fr;
+    gap:0 96px;
+  }
+  .col-right{border-left:1px dashed var(--rule);padding-left:64px}
+
+  /* photo strip */
+  .photos{display:flex;align-items:flex-end;margin-bottom:44px;height:150px}
+  .photos img{
+    width:118px;height:140px;object-fit:cover;object-position:top;
+    border-radius:10px;background:#f4f2f8;
+    box-shadow:0 1px 4px rgba(0,0,0,.14);
+  }
+  .photos img:nth-child(1){transform:rotate(-4deg)}
+  .photos img:nth-child(2){transform:rotate(3deg) translateY(-6px);margin-left:-14px}
+
+  h1{font-size:30px;font-weight:700;letter-spacing:-.02em;margin-bottom:22px}
+  .intro{max-width:56ch}
+  .intro p{margin-bottom:18px}
+  .intro .aside{color:var(--muted)}
+
+  a{color:inherit;text-decoration:none;border-bottom:1px solid var(--faint);padding-bottom:1px;transition:border-color .15s,color .15s}
+  a:hover{color:var(--accent);border-color:var(--accent)}
+
+  .links{margin-top:6px;margin-bottom:8px;color:var(--muted)}
+  .links a{color:var(--ink)}
+  .links span{color:var(--faint);margin:0 6px}
+
+  .label{
+    font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+    font-size:12px;letter-spacing:.22em;color:var(--muted);
+    margin:56px 0 26px;
+  }
+  .col-right .label:first-child{margin-top:0}
+
+  ul.list{list-style:none}
+  ul.list li{
+    display:flex;justify-content:space-between;align-items:baseline;
+    gap:24px;margin-bottom:20px;
+  }
+  ul.list .what{min-width:0}
+  ul.list .what .t{font-weight:600}
+  ul.list .what .d{color:var(--muted);font-size:15.5px;margin-top:2px}
+  ul.list .when{color:var(--muted);font-size:15px;white-space:nowrap;font-variant-numeric:tabular-nums}
+
+  .built li{display:block;margin-bottom:22px}
+  .built .t{font-weight:600}
+  .built .d{color:var(--muted);font-size:15.5px;margin-top:2px}
+  .built .tag{
+    font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+    font-size:11px;color:var(--accent);
+    border:1px solid var(--accent);border-radius:99px;
+    padding:1px 8px;margin-left:8px;vertical-align:2px;
+  }
+
+  .talks-empty{color:var(--muted)}
+
+  .cta{
+    margin-top:48px;padding:20px 22px;border:1px solid var(--rule);border-radius:12px;
+  }
+  .cta .t{font-weight:600;margin-bottom:4px}
+  .cta .d{color:var(--muted);font-size:15.5px}
+
+  footer{
+    max-width:1160px;margin:0 auto;padding:8px 32px 64px;
+    color:var(--muted);font-size:14px;
+    font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+  }
+
+  @media(max-width:900px){
+    .wrap{grid-template-columns:1fr;gap:0;padding-top:52px}
+    .col-right{border-left:none;padding-left:0}
+    .label{margin-top:44px}
+  }
+</style>
+</head>
+<body>
+
+<main class="wrap">
+  <section class="col-left">
+    <div class="photos">
+      <img src="img/rachit-1.png" alt="Rachit Kumar">
+      <img src="img/rachit-2.png" alt="Rachit Kumar, again">
+    </div>
+
+    <h1>Rachit Kumar</h1>
+
+    <div class="intro">
+      <p>
+        Co-founder at <a href="https://veyu.ai" target="_blank" rel="noopener">Veyu</a>.
+        We go inside businesses, find the real problem, and build the system that solves it.
+        Before that, a year at <a href="https://www.sarvam.ai" target="_blank" rel="noopener">Sarvam AI</a>
+        shipping across 6 products built for a billion Indians.
+      </p>
+      <p>
+        I design straight in code, ship with my own jarvis, and measure what happens after.
+        Give me a problem, not a ticket.
+      </p>
+      <p class="aside">20 years old. Still in college, technically.</p>
+    </div>
+
+    <p class="links">
+      <a href="https://github.com/rachit-k12" target="_blank" rel="noopener">GitHub</a><span>·</span>
+      <a href="https://x.com/itsrachittt" target="_blank" rel="noopener">X</a><span>·</span>
+      <a href="https://www.linkedin.com/in/itsrachitt" target="_blank" rel="noopener">LinkedIn</a><span>·</span>
+      <a href="mailto:rachit@veyu.ai">Email</a>
+    </p>
+
+    <div class="label">EXPERIENCE</div>
+    <ul class="list">
+      <li>
+        <div class="what">
+          <div class="t">Co-Founder, <a href="https://veyu.ai" target="_blank" rel="noopener">Veyu AI</a></div>
+          <div class="d">Product and engineering. The full loop: discovery, specs, design, build, ship, measure.</div>
+        </div>
+        <div class="when">Jan 2026 · now</div>
+      </li>
+      <li>
+        <div class="what">
+          <div class="t">Software Engineer, Sarvam AI</div>
+          <div class="d">Called back after my internship ended for their biggest launch: 14 products in 14 days.</div>
+        </div>
+        <div class="when">Dec 2025 · Feb 2026</div>
+      </li>
+      <li>
+        <div class="what">
+          <div class="t">Engineering Intern, Sarvam AI</div>
+          <div class="d">Built the public API platform frontend from scratch. Users grew 5K to 100K+.</div>
+        </div>
+        <div class="when">Jan · Oct 2025</div>
+      </li>
+      <li>
+        <div class="what">
+          <div class="t">Research Intern, Phyllo</div>
+          <div class="d">AI agents for finding social profiles, back when agents were still a weird idea.</div>
+        </div>
+        <div class="when">Jun · Aug 2024</div>
+      </li>
+      <li>
+        <div class="what">
+          <div class="t">B.Tech CS &amp; AI, Newton School of Technology</div>
+          <div class="d">Rishihood University, Delhi NCR.</div>
+        </div>
+        <div class="when">2023 · 2027, allegedly</div>
+      </li>
+    </ul>
+  </section>
+
+  <section class="col-right">
+    <div class="label">THINGS I'VE SHIPPED</div>
+    <ul class="list built">
+      <li>
+        <div class="t"><a href="https://veyu.ai" target="_blank" rel="noopener">Veyu</a></div>
+        <div class="d">AI systems built from inside the business, not outside it.</div>
+      </li>
+      <li>
+        <div class="t"><a href="https://veyu.ai/case-studies/carboncraft" target="_blank" rel="noopener">Conversation Intelligence</a></div>
+        <div class="d">A brand was drowning in 20&ndash;30K Instagram DMs with buyers buried inside. Built the pipeline that finds them. 4x conversion, same 3-person team.</div>
+      </li>
+      <li>
+        <div class="t"><a href="https://genie.veyu.ai" target="_blank" rel="noopener">Genie</a><span class="tag">cooking</span></div>
+        <div class="d">Managed AI agents that work while you sleep.</div>
+      </li>
+      <li>
+        <div class="t">An ed-tech platform</div>
+        <div class="d">LMS, payments, auth, content engine. 3 months, for an ex-Google founder. 500+ active students, 99.5% uptime.</div>
+      </li>
+      <li>
+        <div class="t">Broski, my jarvis</div>
+        <div class="d">A personal AI carrying my entire context. It researches, writes and executes on my behalf, even while I sleep. It also built and deployed this page.</div>
+      </li>
+    </ul>
+
+    <div class="label">TALKS</div>
+    <p class="talks-empty">None yet. Organizers, the email works.</p>
+
+    <div class="cta">
+      <div class="t"><a href="https://cal.com/itsrachit/connect" target="_blank" rel="noopener">Book 15 minutes</a></div>
+      <div class="d">Building something, hiring, or just curious about the jarvis. All valid reasons.</div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  built and deployed by my jarvis. i just said "make it clean."
+</footer>
+
+</body>
+</html>
