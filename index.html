@@ -59,12 +59,24 @@
 
   ul.list{list-style:none}
   ul.list li{
-    display:flex;justify-content:space-between;align-items:baseline;
-    gap:24px;margin-bottom:10px;
+    display:grid;
+    grid-template-columns:auto 1fr auto;
+    align-items:baseline;
+    column-gap:6px;
+    margin-bottom:10px;
   }
-  ul.list .what{font-weight:500}
-  ul.list .what .co{color:var(--muted);font-weight:400}
-  ul.list .when{color:var(--muted);font-size:14.5px;white-space:nowrap;font-variant-numeric:tabular-nums}
+  ul.list .t{font-weight:500}
+  ul.list .co{color:var(--muted)}
+  ul.list .co::before{content:"· "}
+  ul.list .when{color:var(--muted);font-size:14.5px;white-space:nowrap;font-variant-numeric:tabular-nums;justify-self:end}
+  .badge{
+    display:inline-flex;align-items:center;gap:5px;
+    font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+    font-size:10.5px;color:var(--muted);
+    border:1px solid var(--rule);border-radius:99px;
+    padding:1.5px 8px;margin-left:8px;vertical-align:2px;
+  }
+  .badge::before{content:"";width:5px;height:5px;border-radius:50%;background:#22c55e}
 
   /* say hi box */
   .hi{margin-top:30px}
@@ -106,8 +118,20 @@
 
   @media(max-width:560px),(max-height:700px){
     .wrap{max-height:none;overflow:visible;padding:44px 22px;justify-content:flex-start}
-    ul.list li{flex-direction:column;gap:0;margin-bottom:14px}
-    ul.list .when{font-size:13.5px}
+  }
+  @media(max-width:560px){
+    ul.list li{
+      grid-template-columns:1fr auto;
+      grid-template-areas:"t t" "co when";
+      row-gap:1px;margin-bottom:14px;
+    }
+    ul.list .t{grid-area:t}
+    ul.list .co{grid-area:co}
+    ul.list .co::before{content:""}
+    ul.list .when{grid-area:when;font-size:13.5px}
+    .hi .sub .part{display:block}
+    .hi .sub .sep{display:none}
+    footer .l2{display:block}
   }
 </style>
 </head>
@@ -143,19 +167,23 @@
   <div class="label">THE STORY SO FAR</div>
   <ul class="list">
     <li>
-      <div class="what">Co-founder <span class="co">· Veyu AI</span></div>
-      <div class="when">Jan 2026 · now</div>
+      <div class="t">Co-founder<span class="badge">now</span></div>
+      <div class="co">Veyu AI</div>
+      <div class="when">Jan 2026</div>
     </li>
     <li>
-      <div class="what">Called back for 14 products in 14 days <span class="co">· Sarvam AI</span></div>
+      <div class="t">Called back for 14 products in 14 days</div>
+      <div class="co">Sarvam AI</div>
       <div class="when">Dec 2025 · Feb 2026</div>
     </li>
     <li>
-      <div class="what">API platform, 5K to 100K+ users <span class="co">· Sarvam AI</span></div>
+      <div class="t">API platform, 5K to 100K+ users</div>
+      <div class="co">Sarvam AI</div>
       <div class="when">Jan · Oct 2025</div>
     </li>
     <li>
-      <div class="what">AI agents, before they were cool <span class="co">· Phyllo</span></div>
+      <div class="t">AI agents, before they were cool</div>
+      <div class="co">Phyllo</div>
       <div class="when">Jun · Aug 2024</div>
     </li>
   </ul>
@@ -174,11 +202,12 @@
         </button>
       </div>
     </form>
-    <p class="sub">lands straight in my inbox · or <a href="https://cal.com/itsrachit/connect" target="_blank" rel="noopener">steal 15 minutes off my calendar</a></p>
+    <p class="sub"><span class="part">lands straight in my inbox</span><span class="sep"> · </span><span class="part">or <a href="https://cal.com/itsrachit/connect" target="_blank" rel="noopener">steal 15 minutes off my calendar</a></span></p>
   </div>
 
   <footer>
-    built and deployed by my jarvis. i just said "make it clean."
+    <span class="l1">built and deployed by my jarvis.</span>
+    <span class="l2">i just said "make it clean."</span>
   </footer>
 </main>
 
