@@ -11,7 +11,6 @@
     --ink:#1a1a1a;
     --muted:#8a8a8a;
     --faint:#c9c9c9;
-    --accent:#4b2e83;
     --rule:#e6e6e6;
     --bg:#ffffff;
   }
@@ -23,12 +22,10 @@
     -webkit-font-smoothing:antialiased;
   }
   .wrap{
-    max-width:700px;
+    max-width:760px;
     margin:0 auto;
     min-height:100svh;
-    max-height:100svh;
-    overflow:hidden;
-    padding:0 28px;
+    padding:56px 28px;
     display:flex;
     flex-direction:column;
     justify-content:center;
@@ -40,17 +37,16 @@
     border-radius:12px;background:#f2f2f2;
     box-shadow:0 1px 5px rgba(0,0,0,.16);
     transform:rotate(-2.5deg);
-    filter:grayscale(1);
-    transition:filter .25s,transform .25s;
+    transition:transform .25s;
   }
-  .photo img:hover{filter:grayscale(0);transform:rotate(0deg)}
+  .photo img:hover{transform:rotate(0deg)}
 
   h1{font-size:27px;font-weight:700;letter-spacing:-.02em;margin-bottom:14px}
 
   .intro p{margin-bottom:12px}
 
-  a{color:inherit;text-decoration:none;border-bottom:1px solid var(--faint);padding-bottom:1px;transition:border-color .15s,color .15s}
-  a:hover{color:var(--accent);border-color:var(--accent)}
+  a{color:inherit;text-decoration:none;border-bottom:1px solid var(--faint);padding-bottom:1px;transition:border-color .15s}
+  a:hover{border-color:var(--ink)}
 
   .links{margin-top:2px;color:var(--muted)}
   .links a{color:var(--ink)}
@@ -73,35 +69,41 @@
 
   /* say hi box */
   .hi{margin-top:30px}
-  .hi form{
-    display:flex;gap:10px;
-  }
+  .hi .field{position:relative}
   .hi input{
-    flex:1;
+    width:100%;
     font:inherit;color:var(--ink);
-    background:transparent;
-    border:1px solid var(--rule);border-radius:12px;
-    padding:12px 16px;
+    background:#fff;
+    border:1px solid var(--rule);border-radius:99px;
+    padding:14px 60px 14px 20px;
     outline:none;
+    box-shadow:0 1px 6px rgba(0,0,0,.05);
     transition:border-color .15s,box-shadow .15s;
   }
   .hi input::placeholder{color:var(--muted)}
-  .hi input:focus{border-color:var(--accent);box-shadow:0 2px 10px rgba(75,46,131,.08)}
+  .hi input:focus{border-color:var(--ink);box-shadow:0 2px 12px rgba(0,0,0,.08)}
   .hi button{
-    font:inherit;font-weight:600;color:#fff;
-    background:var(--ink);
-    border:none;border-radius:12px;
-    padding:0 22px;
-    cursor:pointer;
-    transition:background .15s,transform .1s;
+    position:absolute;right:6px;top:50%;transform:translateY(-50%);
+    width:41px;height:41px;border-radius:50%;
+    background:var(--ink);border:none;cursor:pointer;
+    display:flex;align-items:center;justify-content:center;
+    transition:opacity .15s,transform .1s;
   }
-  .hi button:hover{background:var(--accent)}
-  .hi button:active{transform:scale(.97)}
-  .hi .sub{color:var(--muted);font-size:13.5px;margin-top:9px}
-  .hi .sub a{color:var(--muted)}
+  .hi button:hover{opacity:.82}
+  .hi button:active{transform:translateY(-50%) scale(.94)}
+  .hi button svg{width:18px;height:18px;stroke:#fff}
+  .hi .sub{color:var(--muted);font-size:13.5px;margin-top:10px}
+  .hi .sub .cal{
+    display:inline-block;
+    color:var(--ink);font-weight:600;
+    border:1px solid var(--ink);border-radius:99px;
+    padding:2px 12px;margin-left:6px;
+    transition:background .15s,color .15s;
+  }
+  .hi .sub .cal:hover{background:var(--ink);color:#fff}
   .hi .done{
-    border:1px solid var(--rule);border-radius:12px;
-    padding:12px 16px;color:var(--ink);
+    border:1px solid var(--rule);border-radius:14px;
+    padding:13px 18px;color:var(--ink);
   }
   .hi .done span{color:var(--muted)}
 
@@ -111,10 +113,10 @@
     font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
   }
 
-  @media(max-height:680px),(max-width:520px){
-    .wrap{max-height:none;overflow:visible;padding:40px 24px}
-    .hi form{flex-direction:column}
-    .hi button{padding:12px 22px}
+  @media(max-width:560px){
+    .wrap{padding:44px 22px;justify-content:flex-start}
+    ul.list li{flex-direction:column;gap:0;margin-bottom:14px}
+    ul.list .when{font-size:13.5px}
   }
 </style>
 </head>
@@ -172,10 +174,16 @@
     <form id="hiForm" action="https://formsubmit.co/rachit@veyu.ai" method="POST">
       <input type="hidden" name="_subject" value="someone said hi on itsrachittt.github.io">
       <input type="hidden" name="_captcha" value="false">
-      <input type="text" name="message" required maxlength="500" placeholder="an idea, a problem, a hello. anything.">
-      <button type="submit">send</button>
+      <div class="field">
+        <input type="text" name="message" required maxlength="500" placeholder="an idea, a problem, a hello. anything." autocomplete="off">
+        <button type="submit" aria-label="send">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 19V5M5 12l7-7 7 7"/>
+          </svg>
+        </button>
+      </div>
     </form>
-    <p class="sub">lands straight in my inbox · in a hurry? <a href="https://cal.com/itsrachit/connect" target="_blank" rel="noopener">book 15 minutes</a></p>
+    <p class="sub">lands straight in my inbox · in a hurry? <a class="cal" href="https://cal.com/itsrachit/connect" target="_blank" rel="noopener">book 15 minutes</a></p>
   </div>
 
   <footer>
@@ -187,9 +195,10 @@
   const form = document.getElementById('hiForm');
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
+    const input = form.querySelector('input[name="message"]');
     const btn = form.querySelector('button');
-    const msg = form.querySelector('input[name="message"]').value;
-    btn.textContent = '...';
+    const msg = input.value;
+    btn.style.opacity = '.5';
     btn.disabled = true;
     try {
       const res = await fetch('https://formsubmit.co/ajax/rachit@veyu.ai', {
@@ -200,7 +209,7 @@
       if (!res.ok) throw new Error();
       form.outerHTML = '<div class="done">got it. i read everything that lands here. <span>if it needs a reply, leave a way to reach you next time.</span></div>';
     } catch {
-      btn.textContent = 'send';
+      btn.style.opacity = '1';
       btn.disabled = false;
       window.location.href = 'mailto:rachit@veyu.ai?body=' + encodeURIComponent(msg);
     }
