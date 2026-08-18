@@ -112,6 +112,12 @@
     .wrap{max-height:none;overflow:visible;padding:44px 22px;justify-content:flex-start}
   }
   @media(max-width:560px){
+    body{font-size:18px}
+    h1{font-size:29px}
+    .label{font-size:12.5px}
+    ul.list .when{font-size:15.5px}
+    .hi .sub{font-size:15px}
+    footer{font-size:13.5px}
     ul.list li{
       grid-template-columns:1fr auto;
       grid-template-areas:"t t" "co when";
@@ -120,7 +126,7 @@
     ul.list .t{grid-area:t}
     ul.list .co{grid-area:co}
     ul.list .co::before{content:""}
-    ul.list .when{grid-area:when;font-size:13.5px}
+    ul.list .when{grid-area:when}
     footer .l2{display:block}
   }
 </style>
