@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rachit Kumar</title>
-<meta name="description" content="Product engineer, 20. Co-founder at Veyu, ex Sarvam AI. I find the real problem, spec it, ship it, and measure what it did.">
+<meta name="description" content="Co-founder at Veyu, 20. Building the AI intelligence layer for businesses that run on conversations. Ex Sarvam AI.">
 <link rel="icon" type="image/png" href="img/favicon.png">
 <style>
   :root{
@@ -23,7 +23,7 @@
     -webkit-font-smoothing:antialiased;
   }
   .wrap{
-    max-width:620px;
+    max-width:700px;
     margin:0 auto;
     min-height:100svh;
     max-height:100svh;
@@ -34,23 +34,20 @@
     justify-content:center;
   }
 
-  /* photo strip */
-  .photos{display:flex;align-items:flex-end;margin-bottom:30px;height:128px}
-  .photos img{
-    width:104px;height:122px;object-fit:cover;object-position:center 20%;
-    border-radius:10px;background:#f2f2f2;
-    box-shadow:0 1px 4px rgba(0,0,0,.16);
+  .photo{margin-bottom:26px}
+  .photo img{
+    width:128px;height:148px;object-fit:cover;object-position:center 20%;
+    border-radius:12px;background:#f2f2f2;
+    box-shadow:0 1px 5px rgba(0,0,0,.16);
+    transform:rotate(-2.5deg);
     filter:grayscale(1);
-    transition:filter .25s;
+    transition:filter .25s,transform .25s;
   }
-  .photos img:hover{filter:grayscale(0)}
-  .photos img:nth-child(1){transform:rotate(-4deg)}
-  .photos img:nth-child(2){transform:rotate(2.5deg) translateY(-7px);margin-left:-12px}
-  .photos img:nth-child(3){transform:rotate(-1.5deg) translateY(-2px);margin-left:-12px}
+  .photo img:hover{filter:grayscale(0);transform:rotate(0deg)}
 
-  h1{font-size:27px;font-weight:700;letter-spacing:-.02em;margin-bottom:16px}
+  h1{font-size:27px;font-weight:700;letter-spacing:-.02em;margin-bottom:14px}
 
-  .intro p{margin-bottom:13px}
+  .intro p{margin-bottom:12px}
 
   a{color:inherit;text-decoration:none;border-bottom:1px solid var(--faint);padding-bottom:1px;transition:border-color .15s,color .15s}
   a:hover{color:var(--accent);border-color:var(--accent)}
@@ -62,53 +59,70 @@
   .label{
     font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
     font-size:11.5px;letter-spacing:.22em;color:var(--muted);
-    margin:34px 0 16px;
+    margin:30px 0 14px;
   }
 
   ul.list{list-style:none}
   ul.list li{
     display:flex;justify-content:space-between;align-items:baseline;
-    gap:24px;margin-bottom:11px;
+    gap:24px;margin-bottom:10px;
   }
   ul.list .what{font-weight:500}
   ul.list .what .co{color:var(--muted);font-weight:400}
   ul.list .when{color:var(--muted);font-size:14.5px;white-space:nowrap;font-variant-numeric:tabular-nums}
 
-  /* cal card */
-  .cal{
-    margin-top:34px;
-    display:inline-flex;align-items:center;gap:12px;
-    border:1px solid var(--rule);border-radius:14px;
-    padding:13px 18px;
-    align-self:flex-start;
-    border-bottom:1px solid var(--rule);
+  /* say hi box */
+  .hi{margin-top:30px}
+  .hi form{
+    display:flex;gap:10px;
+  }
+  .hi input{
+    flex:1;
+    font:inherit;color:var(--ink);
+    background:transparent;
+    border:1px solid var(--rule);border-radius:12px;
+    padding:12px 16px;
+    outline:none;
     transition:border-color .15s,box-shadow .15s;
   }
-  a.cal:hover{border-color:var(--accent);color:var(--ink);box-shadow:0 2px 10px rgba(75,46,131,.10)}
-  .cal svg{width:21px;height:21px;stroke:var(--accent);flex-shrink:0}
-  .cal .t{font-weight:600;line-height:1.25}
-  .cal .d{color:var(--muted);font-size:13.5px;line-height:1.25;margin-top:2px}
-  .cal .arrow{color:var(--faint);margin-left:6px;transition:transform .15s,color .15s}
-  a.cal:hover .arrow{transform:translateX(3px);color:var(--accent)}
+  .hi input::placeholder{color:var(--muted)}
+  .hi input:focus{border-color:var(--accent);box-shadow:0 2px 10px rgba(75,46,131,.08)}
+  .hi button{
+    font:inherit;font-weight:600;color:#fff;
+    background:var(--ink);
+    border:none;border-radius:12px;
+    padding:0 22px;
+    cursor:pointer;
+    transition:background .15s,transform .1s;
+  }
+  .hi button:hover{background:var(--accent)}
+  .hi button:active{transform:scale(.97)}
+  .hi .sub{color:var(--muted);font-size:13.5px;margin-top:9px}
+  .hi .sub a{color:var(--muted)}
+  .hi .done{
+    border:1px solid var(--rule);border-radius:12px;
+    padding:12px 16px;color:var(--ink);
+  }
+  .hi .done span{color:var(--muted)}
 
   footer{
-    margin-top:38px;
+    margin-top:32px;
     color:var(--muted);font-size:12.5px;
     font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
   }
 
-  @media(max-height:640px),(max-width:480px){
+  @media(max-height:680px),(max-width:520px){
     .wrap{max-height:none;overflow:visible;padding:40px 24px}
+    .hi form{flex-direction:column}
+    .hi button{padding:12px 22px}
   }
 </style>
 </head>
 <body>
 
 <main class="wrap">
-  <div class="photos">
+  <div class="photo">
     <img src="img/p1.jpg" alt="Rachit Kumar">
-    <img src="img/p2.jpg" alt="Rachit Kumar">
-    <img src="img/p3.jpg" alt="Rachit Kumar">
   </div>
 
   <h1>Rachit Kumar</h1>
@@ -116,7 +130,8 @@
   <div class="intro">
     <p>
       Co-founder at <a href="https://veyu.ai" target="_blank" rel="noopener">Veyu</a>, 20.
-      I go inside businesses, find the real problem, and ship the thing that solves it.
+      We build the AI intelligence layer for businesses that run on conversations:
+      every DM, call and WhatsApp read, scored for buying intent, and routed before the buyer slips away.
       Before this, a year at <a href="https://www.sarvam.ai" target="_blank" rel="noopener">Sarvam AI</a>
       shipping 6 products for a billion Indians.
     </p>
@@ -129,7 +144,6 @@
   <p class="links">
     <a href="https://x.com/itsrachittt" target="_blank" rel="noopener">X</a><span>·</span>
     <a href="https://www.linkedin.com/in/itsrachitt" target="_blank" rel="noopener">LinkedIn</a><span>·</span>
-    <a href="https://github.com/rachit-k12" target="_blank" rel="noopener">GitHub</a><span>·</span>
     <a href="mailto:rachit@veyu.ai">Email</a>
   </p>
 
@@ -153,23 +167,45 @@
     </li>
   </ul>
 
-  <a class="cal" href="https://cal.com/itsrachit/connect" target="_blank" rel="noopener">
-    <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-      <rect x="3" y="5" width="18" height="16" rx="3.5"/>
-      <path d="M8 3v4M16 3v4M3 10h18"/>
-      <path d="M9 15.5l2 2 4-4"/>
-    </svg>
-    <span>
-      <span class="t">Book 15 minutes</span>
-      <span class="d" style="display:block">the fastest way to reach me</span>
-    </span>
-    <span class="arrow">&rarr;</span>
-  </a>
+  <div class="hi">
+    <div class="label" style="margin-top:0">SAY HI</div>
+    <form id="hiForm" action="https://formsubmit.co/rachit@veyu.ai" method="POST">
+      <input type="hidden" name="_subject" value="someone said hi on itsrachittt.github.io">
+      <input type="hidden" name="_captcha" value="false">
+      <input type="text" name="message" required maxlength="500" placeholder="an idea, a problem, a hello. anything.">
+      <button type="submit">send</button>
+    </form>
+    <p class="sub">lands straight in my inbox · in a hurry? <a href="https://cal.com/itsrachit/connect" target="_blank" rel="noopener">book 15 minutes</a></p>
+  </div>
 
   <footer>
     built and deployed by my jarvis. i just said "make it clean."
   </footer>
 </main>
+
+<script>
+  const form = document.getElementById('hiForm');
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const btn = form.querySelector('button');
+    const msg = form.querySelector('input[name="message"]').value;
+    btn.textContent = '...';
+    btn.disabled = true;
+    try {
+      const res = await fetch('https://formsubmit.co/ajax/rachit@veyu.ai', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json', 'Accept': 'application/json'},
+        body: JSON.stringify({message: msg, _subject: 'someone said hi on itsrachittt.github.io'})
+      });
+      if (!res.ok) throw new Error();
+      form.outerHTML = '<div class="done">got it. i read everything that lands here. <span>if it needs a reply, leave a way to reach you next time.</span></div>';
+    } catch {
+      btn.textContent = 'send';
+      btn.disabled = false;
+      window.location.href = 'mailto:rachit@veyu.ai?body=' + encodeURIComponent(msg);
+    }
+  });
+</script>
 
 </body>
 </html>
